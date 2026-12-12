@@ -1,5 +1,5 @@
 /* Emperor Software Development — installability + offline shell */
-var CACHE = "emperor-v3";
+var CACHE = "emperor-v4";
 var CORE = ["./", "./index.html", "./manifest.json", "./icons/favicon-32.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-192-maskable.png", "./icons/icon-512-maskable.png", "./icons/apple-touch-icon.png"];
 
 self.addEventListener("install", function (e) {
@@ -25,7 +25,7 @@ self.addEventListener("activate", function (e) {
 
 self.addEventListener("fetch", function (e) {
   var req = e.request;
-  if (req.method !== "GET") return;
+  if (req.method !== "GET" || req.headers.get("range")) return;
   var url;
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== self.location.origin) return;
