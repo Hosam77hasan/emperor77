@@ -17,14 +17,34 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use(express.static(path.join(__dirname, 'public')));
+const staticOptions = {
+  dotfiles: 'ignore',
+  setHeaders: (res, filePath) => {
+    if (filePath.toLowerCase().endsWith('.apk')) {
+      res.setHeader('Content-Type', 'application/vnd.android.package-archive');
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      res.setHeader('Cache-Control', 'public, max-age=3600');
+    }
+  },
+};
+
+app.use('/downloads', express.static(path.join(__dirname, 'downloads'), staticOptions));
+app.use('/downloads', express.static(path.join(__dirname, 'public', 'downloads'), staticOptions));
+app.use(express.static(path.join(__dirname, 'public'), staticOptions));
 
 app.use(
   express.static(__dirname, {
-    dotfiles: 'ignore',
+    ...staticOptions,
     index: 'index.html',
   })
 );
+
+app.use((req, res, next) => {
+  if (req.path.startsWith('/downloads/') || req.path.toLowerCase().endsWith('.apk')) {
+    return res.status(404).type('text/plain').send('APK file not found');
+  }
+  next();
+});
 
 app.listen(PORT, HOST, () => {
   console.log(`Server running at http://${HOST}:${PORT}`);
