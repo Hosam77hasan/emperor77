@@ -171,7 +171,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 #installMsg.on{max-height:200px;opacity:1;padding:10px 14px;border:1px solid rgba(226,182,64,.25)}
 
 /* Museum HUD */
-#hud{position:absolute;top:max(98px,calc(68px + env(safe-area-inset-top,0px)));bottom:max(16px,env(safe-area-inset-bottom,0px)));inset-inline-start:max(14px,env(safe-area-inset-left,0px));width:min(310px,31vw);display:flex;flex-direction:column;opacity:0;transition:opacity .5s;pointer-events:none;z-index:6}
+#hud{position:absolute;top:max(78px,calc(68px + env(safe-area-inset-top,0px)));bottom:max(16px,env(safe-area-inset-bottom,0px));inset-inline-start:max(14px,env(safe-area-inset-left,0px));width:min(310px,31vw);display:flex;flex-direction:column;opacity:0;transition:opacity .5s;pointer-events:none;z-index:6}
 .panel{pointer-events:auto;position:relative;flex:1;display:flex;flex-direction:column;border-radius:16px;background:rgba(10,14,24,.78);border:1px solid rgba(255,255,255,.14);box-shadow:0 16px 46px -20px rgba(0,0,0,.65);transform:translateX(120%);opacity:0;visibility:hidden;overflow:hidden;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .35s ease,visibility 0s linear .55s}
 html[dir="ltr"] .panel{transform:translateX(-120%)}
 .panel.on{transform:translateX(0);opacity:1;visibility:visible;transition:transform .55s cubic-bezier(.16,1,.3,1),opacity .35s ease,visibility 0s}
@@ -185,14 +185,11 @@ html[dir="ltr"] .panel{transform:translateX(-120%)}
 #hud a{pointer-events:auto;display:inline-block;color:#05060a;background:var(--lime);font:700 12.5px Cairo,"Plus Jakarta Sans",sans-serif;text-decoration:none;padding:8px 14px;border-radius:8px;line-height:1.2;white-space:nowrap}
 #tskip{color:var(--dim);font-size:11.5px;font-family:"Share Tech Mono","Tajawal",monospace;opacity:.9}
 #tskip.off{opacity:0}
-@media (max-width:767px){#hud{top:auto;inset-inline:max(10px,env(safe-area-inset-left,0px));width:auto;height:min(30vh,235px)}.panel{transform:translateY(calc(100% + 26px))!important;border-radius:14px}.panel.on{transform:translateY(0)!important}.ln{font-size:12.5px;line-height:1.8}}
+@media (max-width:767px){#hud{top:auto;bottom:max(14px,env(safe-area-inset-bottom,0px));inset-inline:max(10px,env(safe-area-inset-left,0px));width:auto;height:min(30vh,235px)}#hint{top:38%}.panel{transform:translateY(calc(100% + 26px))!important;border-radius:14px}.panel.on{transform:translateY(0)!important}.ln{font-size:12.5px;line-height:1.8}}
 #bar{position:absolute;top:58px;right:0;left:0;height:3px;background:linear-gradient(90deg,#8a5cff,var(--cy),var(--lime));transform-origin:right;transform:scaleX(0);z-index:8}
 html[dir="ltr"] #bar{transform-origin:left}
 @media (max-width:900px){#bar{top:54px}}
-#top{position:absolute;top:64px;left:0;right:0;display:flex;justify-content:center;align-items:center;font:700 12.5px "Plus Jakarta Sans",Cairo,sans-serif;color:var(--lime);letter-spacing:.14em;opacity:0;transition:opacity .5s;pointer-events:none;text-align:center;z-index:7}
-#top .brand{position:relative;display:inline-block;text-shadow:0 1px 4px #000}
-#top b{color:var(--lime)}
-#hint{position:absolute;left:50%;top:54%;transform:translateX(-50%);color:var(--dim);font-size:14px;opacity:0;transition:opacity .6s;pointer-events:none;text-align:center;z-index:7;width:min(92vw,520px)}
+#hint{position:absolute;left:50%;top:50%;transform:translateX(-50%);color:var(--dim);font-size:14px;opacity:0;transition:opacity .6s;pointer-events:none;text-align:center;z-index:7;width:min(92vw,520px)}
 #hint .dpad{position:relative;width:88px;height:80px;margin:0 auto 8px}
 #hint .ar{position:absolute;display:flex;gap:4px}
 #hint .ar.up{left:50%;top:0;transform:translateX(-50%);flex-direction:column}
@@ -380,7 +377,6 @@ footer a:hover{color:var(--acc)}
  <div id="stick">
   <canvas id="cv"></canvas>
   <div id="bar"></div>
-  <div id="top" class="g"><span class="brand"><b>EMPEROR</b> SOFTWARE DEVELOPMENT</span><span id="cnt"></span></div>
   <div id="hero" class="g">
    <canvas id="heroCanvas" aria-hidden="true"></canvas>
    <div class="hero-scrim" aria-hidden="true"></div>
@@ -527,7 +523,7 @@ footer a:hover{color:var(--acc)}
     <textarea id="inqNotes" rows="3" required placeholder="اشرح باختصار فكرة المشروع أو المشكلة المطلوب حلها..."></textarea>
    </div>
    <div id="inqErr" class="fld-err" role="alert"></div>
-   <button type="submit" class="btn-cta-pri" style="width:100%" data-i18n="inq_submit">تجهيز وإرسال الطلب عبر واتساب</button>
+   <button type="submit" class="btn-cta-pri" style="width:100%" data-i18n="inq_submit">تأكيد وتجهيز الرسالة</button>
   </form>
   <div id="inqDone" class="inq-ok" hidden>
    <b style="color:var(--lime);font-size:16px" data-i18n="inq_ok_title">تم تجهيز تفاصيل مشروعك بنجاح!</b>
@@ -535,6 +531,7 @@ footer a:hover{color:var(--acc)}
    <div style="display:flex;flex-wrap:wrap;gap:10px">
     <a id="inqWaLink" href="#" target="_blank" rel="noopener" class="btn-cta-pri" style="text-decoration:none;background:#25D366;color:#04220e" data-i18n="inq_send_wa">فتح واتساب وإرسال الآن ↗</a>
     <a id="inqMailLink" href="#" class="pc btn-ghost" style="text-decoration:none;color:#eef2fa;border:1px solid rgba(255,255,255,.2);padding:10px 16px;border-radius:10px" data-i18n="inq_send_mail">إرسال عبر البريد الإلكتروني</a>
+    <button type="button" id="inqEditBtn" class="btn-ghost" style="color:#dce2ef;border:1px solid rgba(255,255,255,.16);padding:10px 14px;border-radius:10px;background:transparent;cursor:pointer" data-i18n="inq_edit">تعديل البيانات</button>
    </div>
   </div>
  </div>
@@ -676,8 +673,8 @@ const UI={
   inq_k:"طلب تطوير مشروع",inq_h3:"ابدأ مشروعك مع Emperor",inq_name:"الاسم أو الشركة",inq_contact:"رقم واتساب أو البريد الإلكتروني",
   inq_type:"نوع المشروع",inq_budget:"الميزانية التقريبية",inq_notes:"ملخص الفكرة أو المتطلبات",
   inq_opt_mob:"تطبيق موبايل (Android / iOS)",inq_opt_saas:"منصة SaaS أو متجر إلكتروني",inq_opt_ai:"أتمتة AI وبوتات ذكية",inq_opt_desk:"برنامج ديسكتوب / كاشير",inq_opt_web:"موقع شركة أو تجربة 3D",inq_opt_disc:"تحديد بعد الاستشارة",
-  inq_submit:"تجهيز وإرسال الطلب عبر واتساب",inq_err:"من فضلك أكمل الاسم، وسيلة التواصل، ووصف المشروع.",
-  inq_ok_title:"تم تجهيز تفاصيل مشروعك بنجاح!",inq_send_wa:"فتح واتساب وإرسال الآن ↗",inq_send_mail:"إرسال عبر البريد الإلكتروني",
+  inq_submit:"تأكيد وتجهيز الرسالة",inq_err:"من فضلك أكمل الاسم، وسيلة التواصل، ووصف المشروع.",
+  inq_ok_title:"تم تجهيز تفاصيل مشروعك بنجاح!",inq_send_wa:"فتح واتساب وإرسال الآن ↗",inq_send_mail:"إرسال عبر البريد الإلكتروني",inq_edit:"تعديل البيانات",
   ph_name:"مثال: أحمد علي / شركة النور",ph_contact:"+20 100... / name@company.com",ph_notes:"اشرح باختصار فكرة المشروع أو المشكلة المطلوب حلها...",
   lang_btn:"EN",lang_btn_aria:"Switch to English"
  },
@@ -710,8 +707,8 @@ const UI={
   inq_k:"Project Inquiry",inq_h3:"Start a Project with Emperor",inq_name:"Name or Company",inq_contact:"WhatsApp Number or Email",
   inq_type:"Project Category",inq_budget:"Estimated Budget",inq_notes:"Project Summary & Requirements",
   inq_opt_mob:"Mobile Application (Android / iOS)",inq_opt_saas:"SaaS Platform or E-Commerce",inq_opt_ai:"AI Automation & Smart Bots",inq_opt_desk:"Desktop / POS Software",inq_opt_web:"Corporate Web or 3D Experience",inq_opt_disc:"Define After Consultation",
-  inq_submit:"Prepare & Send via WhatsApp",inq_err:"Please enter your name, contact info, and a short project summary.",
-  inq_ok_title:"Your project brief is ready!",inq_send_wa:"Open WhatsApp & Send Now ↗",inq_send_mail:"Send via Email",
+  inq_submit:"Prepare Project Brief",inq_err:"Please enter your name, contact info, and a short project summary.",
+  inq_ok_title:"Your project brief is ready!",inq_send_wa:"Open WhatsApp & Send Now ↗",inq_send_mail:"Send via Email",inq_edit:"Edit Details",
   ph_name:"e.g. Alex Morgan / Horizon Logistics",ph_contact:"+20 100... / name@company.com",ph_notes:"Briefly describe your goals, timeline, and target platform...",
   lang_btn:"عربي",lang_btn_aria:"التبديل إلى العربية"
  }
@@ -1194,15 +1191,23 @@ $("#inqClose").onclick=closeInquiryModal;
 $("#inquiryModal").addEventListener("click",e=>{if(e.target.id==="inquiryModal")closeInquiryModal()});
 addEventListener("keydown",e=>{if(e.key==="Escape"){closeCaseModal();closeInquiryModal();closeDrawer()}});
 
+$("#inqEditBtn").onclick=()=>{$("#inqDone").hidden=true;$("#inqForm").hidden=false};
+
 $("#inqForm").addEventListener("submit",e=>{
  e.preventDefault();
- const name=$("#inqName").value.trim(),contact=$("#inqContact").value.trim(),type=$("#inqType").value,budget=$("#inqBudget").value,notes=$("#inqNotes").value.trim();
+ const name=$("#inqName").value.trim(),contact=$("#inqContact").value.trim(),notes=$("#inqNotes").value.trim();
  if(!name||!contact||!notes){$("#inqErr").textContent=UI[LANG].inq_err;return}
+ const typeEl=$("#inqType"),budgetEl=$("#inqBudget");
+ const typeLbl=(typeEl.options[typeEl.selectedIndex]?.text||typeEl.value).trim();
+ const budgetLbl=(budgetEl.options[budgetEl.selectedIndex]?.text||budgetEl.value).trim();
  $("#inqErr").textContent="";
- const msg=`Emperor Project Inquiry\nName: ${name}\nContact: ${contact}\nType: ${type}\nBudget: ${budget}\nBrief: ${notes}`;
- $("#inqOkSummary").textContent=`${name} · ${type} (${budget})`;
+ const msg=LANG==="en"
+  ? `New Project Brief — Emperor Software Development\nName: ${name}\nContact: ${contact}\nProject Type: ${typeLbl}\nBudget: ${budgetLbl}\nSummary: ${notes}`
+  : `طلب مشروع جديد — شركة Emperor\nالاسم أو الشركة: ${name}\nبيانات التواصل: ${contact}\nنوع المشروع: ${typeLbl}\nالميزانية التقريبية: ${budgetLbl}\nتفاصيل المشروع: ${notes}`;
+ const mailSubject=LANG==="en"?`Project Inquiry: ${typeLbl}`:`طلب مشروع جديد: ${typeLbl}`;
+ $("#inqOkSummary").textContent=`${name} · ${typeLbl} (${budgetLbl})`;
  $("#inqWaLink").href="https://wa.me/201111915613?text="+encodeURIComponent(msg);
- $("#inqMailLink").href="mailto:elhosam77@gmail.com?subject="+encodeURIComponent("Project Inquiry: "+type)+" &body="+encodeURIComponent(msg);
+ $("#inqMailLink").href="mailto:elhosam77@gmail.com?subject="+encodeURIComponent(mailSubject)+"&body="+encodeURIComponent(msg);
  $("#inqForm").hidden=true;
  $("#inqDone").hidden=false;
 });
@@ -1399,7 +1404,7 @@ const ray=new T.Raycaster(),ndc=new T.Vector2();
 function pick(cx,cy){const r=cv.getBoundingClientRect();ndc.set(((cx-r.left)/r.width)*2-1,-((cy-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(hits,false);return h.length?h[0].object.userData.idx:-1}
 cv.addEventListener("click",e=>{if(!entered)return;if(moved>12){moved=0;return}const i=pick(e.clientX,e.clientY);if(i>=0)scrollToCard(i)});
 startEnter=()=>{if(entered)return;playMuseumVideos();entered=true;cv.classList.add("active");window.__setHeroPaused&&window.__setHeroPaused(true);t0=performance.now();cam.position.set(0,1,camZ);cam.rotation.set(0,0,0,"YXZ");$("#hero").style.opacity=0;$("#hero").style.pointerEvents="none";const f=$("#flash");f.style.transition="none";f.style.opacity=.6;requestAnimationFrame(()=>{f.style.transition="opacity 1.4s";f.style.opacity=0});
- setTimeout(()=>{["hud","top","hint"].forEach(i=>$("#"+i).style.opacity=1);document.documentElement.style.overflowY="";setTimeout(()=>$("#hint").style.opacity=0,6000)},RM?0:1100)};
+ setTimeout(()=>{["hud","hint"].forEach(i=>{const el=$("#"+i);if(el)el.style.opacity=1});document.documentElement.style.overflowY="";setTimeout(()=>{const h=$("#hint");if(h)h.style.opacity=0},6000)},RM?0:1100)};
 museumReady=true;
 if(enterPending){startEnter()}else if(scrollY<20&&!location.hash){document.documentElement.style.overflowY="hidden"}
 $("#hl").onclick=e=>{e.preventDefault();if(cur>=0)scrollToCard(cur)};
