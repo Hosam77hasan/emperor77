@@ -166,6 +166,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 .hero-brand::after{content:"";width:32px;height:2px;border-radius:2px;background:var(--acc)}
 #hero h1{font-size:clamp(18px,2.5vw,26px);font-weight:900;line-height:1.28;color:#111827;text-wrap:balance;text-shadow:var(--text-pop)}
 #hero h1 em{font-style:normal;color:var(--acc);text-shadow:0 2px 6px rgba(30,168,83,.2)}
+#hero h1 .hero-sub{display:inline-block;margin-top:6px;font-size:clamp(13px,1.8vw,19px);font-weight:700;line-height:1.42;color:#374151}
 #hero h1 .hw{display:inline-block;opacity:0;transform:translateY(8px);transition:opacity .32s cubic-bezier(.16,1,.3,1),transform .32s cubic-bezier(.16,1,.3,1)}
 #hero h1 .hw.on{opacity:1;transform:translateY(0)}
 #hero h1 .hero-caret{display:inline-block;width:2px;height:.92em;background:var(--acc);vertical-align:-.12em;margin-inline-start:3px;border-radius:1px;animation:blink .7s steps(2) infinite;transition:opacity .35s ease}
@@ -409,7 +410,7 @@ html[dir="ltr"] .cm-list{padding:12px 14px 12px 26px}
    <div class="hero-scrim" aria-hidden="true"></div>
    <div class="hero-card">
     <div class="hero-brand">EMPEROR SOFTWARE DEVELOPMENT · EST. 2018</div>
-    <h1 data-i18n-html="hero_h1">الكود مجرد أداة، والأفكار العظيمة لا تُكتب <em>كأكواد</em>..<br>بل تُبنى كمنتجات <em>تعيش</em>، والمنتج هو <em>الأثر الحقيقي</em>.<br>“حلول رقمية ذكية <em>بلا حدود</em>”</h1>
+    <h1 data-i18n-html="hero_h1"><em>“</em>حلول رقمية ذكية بلا حدود<em>”</em><br><span class="hero-sub">جودة العمل ليس خياراً <em>لدينا</em>.</span></h1>
     <p class="hero-lead" data-i18n="hero_lead">شركة هندسة برمجيات متخصصة في تطبيقات الموبايل، منصات SaaS وCRM، أنظمة الديسكتوب، والأتمتة بالذكاء الاصطناعي باعتمادية عالية منذ 2018.</p>
     <div class="hero-actions">
      <button id="enter" type="button"><span data-i18n="hero_enter">ادخل المعرض التفاعلي 3D</span><svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12.7 15.3a1 1 0 0 1-1.4 0l-4.6-4.6a1 1 0 0 1 0-1.4l4.6-4.6a1 1 0 1 1 1.4 1.4L8.8 10l3.9 3.9a1 1 0 0 1 0 1.4z"/></svg></button>
@@ -675,7 +676,7 @@ const UI={
   title:"Emperor Software Development — هندسة البرمجيات والذكاء الاصطناعي",
   desc:"شركة Emperor لهندسة البرمجيات وتطوير تطبيقات الموبايل، منصات SaaS وCRM، أنظمة الديسكتوب، والأتمتة بالذكاء الاصطناعي منذ 2018.",
   nav_3d:"المعرض 3D",nav_products:"المنتجات",nav_services:"الخدمات",nav_proof:"النتائج والآراء",nav_contact:"تواصل معنا",
-  cta_start:"ابدأ مشروعك",hero_h1:"الكود مجرد أداة، والأفكار العظيمة لا تُكتب <em>كأكواد</em>..<br>بل تُبنى كمنتجات <em>تعيش</em>، والمنتج هو <em>الأثر الحقيقي</em>.<br>“حلول رقمية ذكية <em>بلا حدود</em>”",
+  cta_start:"ابدأ مشروعك",hero_h1:"<em>“</em>حلول رقمية ذكية بلا حدود<em>”</em><br><span class=\"hero-sub\">جودة العمل ليس خياراً <em>لدينا</em>.</span>",
   hero_lead:"شركة هندسة برمجيات متخصصة في تطبيقات الموبايل، منصات SaaS وCRM، أنظمة الديسكتوب، والأتمتة بالذكاء الاصطناعي باعتمادية عالية منذ 2018.",
   hero_enter:"ادخل المعرض التفاعلي 3D",hero_browse:"استعرض المنتجات والخدمات ↓",hero_install:"أضف إلى الشاشة الرئيسية",
   museum_hint:"اسحب للأمام والخلف للحركة، ويميناً ويساراً للالتفات · اضغط على أي جهاز لتفاصيله",
@@ -709,7 +710,7 @@ const UI={
   title:"Emperor Software Development — Enterprise Engineering & AI",
   desc:"Emperor Software Development builds production mobile apps, SaaS & CRM platforms, desktop systems, and AI workflow automation globally since 2018.",
   nav_3d:"3D Showcase",nav_products:"Products",nav_services:"Services",nav_proof:"Clients & Proof",nav_contact:"Contact",
-  cta_start:"Start a Project",hero_h1:"Code is just a tool, and great ideas aren't just written in <em>code</em>..<br>They're built as products that <em>last</em>—and the product is the <em>real impact</em>.<br>&ldquo;Smart digital solutions <em>without limits</em>&rdquo;",
+  cta_start:"Start a Project",hero_h1:"<em>&ldquo;</em>Smart digital solutions without limits<em>&rdquo;</em><br><span class=\"hero-sub\">Quality of work is not an option <em>for us</em>.</span>",
   hero_lead:"Full-cycle software engineering for mobile apps, SaaS & CRM systems, enterprise desktop tools, and AI automation with proven reliability since 2018.",
   hero_enter:"Enter 3D Showcase",hero_browse:"Explore Portfolio & Services ↓",hero_install:"Install Web App",
   museum_hint:"Swipe forward/back to walk, and left/right to look · Tap any showcase for details",
@@ -1121,42 +1122,61 @@ function animateHeroTitle(){
  const h1=$("#hero h1");if(!h1)return;
  const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
  if(rm)return;
- const items=[];
- let curWord=[];
- const flushWord=()=>{if(curWord.length){items.push({type:"word",parts:curWord});curWord=[]}};
- Array.from(h1.childNodes).forEach(node=>{
-  if(node.nodeType===1&&node.tagName==="BR"){
-   flushWord();
-   items.push({type:"br"});
-   return;
-  }
-  const isEm=node.nodeType===1&&node.tagName==="EM";
-  const txt=node.textContent||"";
-  txt.split(/(\s+)/).forEach(seg=>{
-   if(!seg)return;
-   if(/^\s+$/.test(seg)){
+ const parseNodes=(nodes)=>{
+  const items=[];
+  let curWord=[];
+  const flushWord=()=>{if(curWord.length){items.push({type:"word",parts:curWord});curWord=[]}};
+  Array.from(nodes).forEach(node=>{
+   if(node.nodeType===1&&node.tagName==="BR"){
     flushWord();
-    items.push({type:"space"});
-   }else{
-    curWord.push({txt:seg,isEm});
+    items.push({type:"br"});
+    return;
    }
+   if(node.nodeType===1&&node.tagName==="SPAN"){
+    flushWord();
+    items.push({type:"span",cls:node.className,children:parseNodes(node.childNodes)});
+    return;
+   }
+   const isEm=node.nodeType===1&&node.tagName==="EM";
+   const txt=node.textContent||"";
+   txt.split(/(\s+)/).forEach(seg=>{
+    if(!seg)return;
+    if(/^\s+$/.test(seg)){
+     flushWord();
+     items.push({type:"space"});
+    }else{
+     curWord.push({txt:seg,isEm});
+    }
+   });
   });
- });
- flushWord();
+  flushWord();
+  return items;
+ };
+ const tree=parseNodes(h1.childNodes);
  const wordSpans=[];
- h1.innerHTML="";
- items.forEach(it=>{
-  if(it.type==="br"){h1.appendChild(document.createElement("br"));return}
-  if(it.type==="space"){h1.appendChild(document.createTextNode(" "));return}
-  const sp=document.createElement("span");
-  sp.className="hw";
-  it.parts.forEach(p=>{
-   if(p.isEm){const em=document.createElement("em");em.textContent=p.txt;sp.appendChild(em)}
-   else sp.appendChild(document.createTextNode(p.txt));
+ const buildDom=(items,parent)=>{
+  items.forEach(it=>{
+   if(it.type==="br"){parent.appendChild(document.createElement("br"));return}
+   if(it.type==="space"){parent.appendChild(document.createTextNode(" "));return}
+   if(it.type==="span"){
+    const wrap=document.createElement("span");
+    if(it.cls)wrap.className=it.cls;
+    buildDom(it.children,wrap);
+    parent.appendChild(wrap);
+    return;
+   }
+   const sp=document.createElement("span");
+   sp.className="hw";
+   it.parts.forEach(p=>{
+    if(p.isEm){const em=document.createElement("em");em.textContent=p.txt;sp.appendChild(em)}
+    else sp.appendChild(document.createTextNode(p.txt));
+   });
+   parent.appendChild(sp);
+   wordSpans.push(sp);
   });
-  h1.appendChild(sp);
-  wordSpans.push(sp);
- });
+ };
+ h1.innerHTML="";
+ buildDom(tree,h1);
  if(!wordSpans.length)return;
  const caret=document.createElement("span");
  caret.className="hero-caret";
@@ -1171,7 +1191,7 @@ function animateHeroTitle(){
   wordSpans[i].classList.add("on");
   wordSpans[i].after(caret);
   i++;
-  heroTypeTimer=setTimeout(step,180);
+  heroTypeTimer=setTimeout(step,220);
  };
  heroTypeTimer=setTimeout(step,160);
 }
@@ -1292,6 +1312,28 @@ function scrollToCard(i){
  el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash");
 }
 
+ // Clean stale modal history state on fresh load
+if(history.state&&history.state.emperorModal){try{history.replaceState(null,"")}catch{}}
+function pushModalState(kind,idx){
+ const cur=history.state&&history.state.emperorModal;
+ const st=idx!==undefined?{emperorModal:kind,idx}:{emperorModal:kind};
+ try{
+  if(cur===kind)history.replaceState(st,"");
+  else if(cur)history.replaceState(st,"");
+  else history.pushState(st,"");
+ }catch{}
+}
+function popModalState(kind){
+ if(history.state&&history.state.emperorModal===kind){
+  try{history.back()}catch{}
+ }
+}
+addEventListener("popstate",()=>{
+ const cm=$("#caseModal"),im=$("#inquiryModal");
+ if(cm&&!cm.hidden&&!(history.state&&history.state.emperorModal==="case"))closeCaseModal(true);
+ if(im&&!im.hidden&&!(history.state&&history.state.emperorModal==="inquiry"))closeInquiryModal(true);
+});
+
 // ---- Case Study Modal ----
 function openCaseModal(idx){
  const p=P[idx],m=$("#caseModal");if(!p||!m)return;
@@ -1346,11 +1388,18 @@ function openCaseModal(idx){
   acts.innerHTML+=`<a class="btn-cta-pri" style="text-decoration:none" href="${p.l}" target="_blank" rel="noopener">${pLinkTxt(p)} ↗</a>`;
  }
  acts.innerHTML+=`<button type="button" class="btn-ghost" style="border:1px solid rgba(17,24,39,.16);color:#111827;background:#ffffff;padding:10px 18px;border-radius:6px;font:700 13.5px Cairo,sans-serif;cursor:pointer;box-shadow:0 2px 7px -2px rgba(17,24,39,.12)" id="cmReqBtn">${t.btn_req}</button>`;
- $("#cmReqBtn").onclick=()=>{closeCaseModal();openInquiryModal(name)};
+ $("#cmReqBtn").onclick=()=>{closeCaseModal(true);openInquiryModal(name)};
  m.hidden=false;
+ pushModalState("case",idx);
 }
-function closeCaseModal(){const m=$("#caseModal");if(m)m.hidden=true;const st=$("#cmStage");if(st)st.innerHTML=""}
-$("#cmClose").onclick=closeCaseModal;
+function closeCaseModal(skipHistory){
+ const m=$("#caseModal");
+ if(!m||m.hidden)return;
+ m.hidden=true;
+ const st=$("#cmStage");if(st)st.innerHTML="";
+ if(!skipHistory)popModalState("case");
+}
+$("#cmClose").onclick=()=>closeCaseModal();
 $("#caseModal").addEventListener("click",e=>{if(e.target.id==="caseModal")closeCaseModal()});
 
 document.addEventListener("click",e=>{
@@ -1368,11 +1417,17 @@ function openInquiryModal(presetProduct){
   $("#inqNotes").value=(LANG==="en"?"Interested in a system similar to: ":"مهتم بتطوير مشروع مشابه لـ: ")+presetProduct+" — ";
  }
  m.hidden=false;
+ pushModalState("inquiry");
 }
-function closeInquiryModal(){const m=$("#inquiryModal");if(m)m.hidden=true}
+function closeInquiryModal(skipHistory){
+ const m=$("#inquiryModal");
+ if(!m||m.hidden)return;
+ m.hidden=true;
+ if(!skipHistory)popModalState("inquiry");
+}
 $("#openInquiryTop").onclick=()=>openInquiryModal();
 $("#openInquiryCta").onclick=()=>openInquiryModal();
-$("#inqClose").onclick=closeInquiryModal;
+$("#inqClose").onclick=()=>closeInquiryModal();
 $("#inquiryModal").addEventListener("click",e=>{if(e.target.id==="inquiryModal")closeInquiryModal()});
 addEventListener("keydown",e=>{if(e.key==="Escape"){closeCaseModal();closeInquiryModal();closeDrawer()}});
 
