@@ -1,6 +1,17 @@
 /* Emperor Software Development — installability + offline shell */
-var CACHE = "emperor-v20";
-var CORE = ["./", "./index.html", "./manifest.json", "./assets/og-emperor.jpg", "./icons/favicon-32.png", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-192-maskable.png", "./icons/icon-512-maskable.png", "./icons/apple-touch-icon.png"];
+var CACHE = "emperor-v21";
+var CORE = [
+  "./",
+  "./index.html",
+  "./manifest.json?v=21",
+  "./assets/og-emperor.jpg",
+  "./icons/favicon-32.png?v=21",
+  "./icons/icon-192.png?v=21",
+  "./icons/icon-512.png?v=21",
+  "./icons/icon-192-maskable.png?v=21",
+  "./icons/icon-512-maskable.png?v=21",
+  "./icons/apple-touch-icon.png?v=21"
+];
 
 self.addEventListener("install", function (e) {
   self.skipWaiting();
@@ -31,15 +42,21 @@ self.addEventListener("fetch", function (e) {
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf("/downloads/") !== -1 || /\.apk$/i.test(url.pathname)) return;
 
-  if (req.mode === "navigate") {
+  var isFreshAsset = req.mode === "navigate" ||
+    url.pathname.endsWith("/manifest.json") ||
+    url.pathname.indexOf("/icons/") !== -1;
+
+  if (isFreshAsset) {
     e.respondWith(
       fetch(req, { cache: "no-cache" }).then(function (res) {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        if (res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        }
         return res;
       }).catch(function () {
         return caches.match(req).then(function (hit) {
-          return hit || caches.match("./index.html");
+          return hit || (req.mode === "navigate" ? caches.match("./index.html") : undefined);
         });
       })
     );

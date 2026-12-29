@@ -20,10 +20,13 @@ app.use((req, res, next) => {
 const staticOptions = {
   dotfiles: 'ignore',
   setHeaders: (res, filePath) => {
-    if (filePath.toLowerCase().endsWith('.apk')) {
+    const low = filePath.toLowerCase();
+    if (low.endsWith('.apk')) {
       res.setHeader('Content-Type', 'application/vnd.android.package-archive');
       res.setHeader('X-Content-Type-Options', 'nosniff');
       res.setHeader('Cache-Control', 'public, max-age=3600');
+    } else if (low.endsWith('manifest.json') || low.endsWith('sw.js') || low.includes(`${path.sep}icons${path.sep}`)) {
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
     }
   },
 };
