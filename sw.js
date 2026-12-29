@@ -1,16 +1,16 @@
 /* Emperor Software Development — installability + offline shell */
-var CACHE = "emperor-v21";
+var CACHE = "emperor-v23";
 var CORE = [
   "./",
   "./index.html",
-  "./manifest.json?v=21",
+  "./manifest.json?v=23",
   "./assets/og-emperor.jpg",
-  "./icons/favicon-32.png?v=21",
-  "./icons/icon-192.png?v=21",
-  "./icons/icon-512.png?v=21",
-  "./icons/icon-192-maskable.png?v=21",
-  "./icons/icon-512-maskable.png?v=21",
-  "./icons/apple-touch-icon.png?v=21"
+  "./icons/favicon-32.png?v=23",
+  "./icons/icon-192.png?v=23",
+  "./icons/icon-512.png?v=23",
+  "./icons/icon-192-maskable.png?v=23",
+  "./icons/icon-512-maskable.png?v=23",
+  "./icons/apple-touch-icon.png?v=23"
 ];
 
 self.addEventListener("install", function (e) {

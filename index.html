@@ -14,10 +14,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Emperor">
 
-<link rel="manifest" href="manifest.json?v=21">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=21">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=21">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=21">
+<link rel="manifest" href="manifest.json?v=23">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=23">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=23">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=23">
 <script>window.__bip=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;if(typeof window.__onBip==="function")window.__onBip(e);});</script>
 <link rel="canonical" id="canonicalLink" href="">
 
@@ -59,7 +59,7 @@
       "foundingDate": "2018",
       "email": "elhosam77@gmail.com",
       "description": "Global software engineering studio building mobile applications, cloud SaaS & CRM systems, desktop tools, and AI automation workflows.",
-      "logo": "icons/icon-512.png?v=21",
+      "logo": "icons/icon-512.png?v=23",
       "sameAs": [
         "https://www.youtube.com/@hosammohamed77",
         "https://www.facebook.com/7osammohamed/"
@@ -1745,19 +1745,22 @@ requestAnimationFrame(frame);
  var ua=navigator.userAgent||"";
  var ios=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
  var webview=/FBAN|FBAV|Instagram|Line\/|WhatsApp|Twitter/i.test(ua);
+ var inFrame=false;try{inFrame=window.self!==window.top}catch(e){inFrame=true}
  function say(t){m.textContent=t;m.classList.add("on")}
  function clearWait(){if(waitTimer){clearTimeout(waitTimer);waitTimer=null}}
  function manual(){
   if(LANG==="en"){
    if(!window.isSecureContext)return "App installation requires HTTPS.";
+   if(inFrame)return "Open this site in a standalone Chrome tab (outside the preview frame), then tap Add to Home Screen to install directly.";
    if(webview)return "Open this link in Chrome or Safari, then choose Add to Home Screen from the browser menu.";
    if(ios)return "In Safari: tap Share ⤴, then choose Add to Home Screen.";
-   return "From your browser menu (⋮), choose Install App or Add to Home Screen.";
+   return "From your browser menu (⋮), choose Install App or Add to Home Screen. If the app is already installed, remove it first and reload the page.";
   }
   if(!window.isSecureContext)return "التثبيت كتطبيق محتاج الصفحة تشتغل على HTTPS.";
+  if(inFrame)return "افتح الموقع في تبويب متصفح مستقل (خارج نافذة المعاينة)، وبعدها اضغط «أضف إلى الشاشة الرئيسية» ليظهر التثبيت مباشرة.";
   if(webview)return "افتح الرابط ده في Chrome أو Safari، وبعدين من قائمة المتصفح اختار «إضافة إلى الشاشة الرئيسية».";
   if(ios)return "في Safari: اضغط زر المشاركة ⤴، ثم «إضافة إلى الشاشة الرئيسية».";
-  return "من قائمة المتصفح (⋮) اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».";
+  return "المتصفح لم يسمح بفتح نافذة التثبيت التلقائية حالياً (قد يكون التطبيق مثبّتاً بالفعل أو تم رفضه مؤخراً). من قائمة المتصفح (⋮) اختار «تثبيت التطبيق».";
  }
  function runPrompt(p){
   dp=null;window.__bip=null;wantInstall=false;clearWait();
@@ -1765,7 +1768,10 @@ requestAnimationFrame(frame);
   try{
    var res=p.prompt();
    if(res&&typeof res.catch==="function"){
-    res.catch(function(){dp=p;window.__bip=p;say(LANG==="en"?"Install is ready — tap the button again to confirm.":"نافذة التثبيت جاهزة الآن — اضغط الزر مرة أخرى للتأكيد.")});
+    res.catch(function(){
+     dp=p;window.__bip=p;
+     say(LANG==="en"?"Tap once more to open the browser install dialog.":"اضغط ضغطة واحدة كمان لفتح نافذة التثبيت.");
+    });
    }
    if(p.userChoice){
     p.userChoice.then(function(choice){
@@ -1774,29 +1780,27 @@ requestAnimationFrame(frame);
    }
   }catch(err){
    dp=p;window.__bip=p;
-   say(LANG==="en"?"Install is ready — tap the button again to confirm.":"نافذة التثبيت جاهزة الآن — اضغط الزر مرة أخرى للتأكيد.");
+   say(LANG==="en"?"Tap once more to open the browser install dialog.":"اضغط ضغطة واحدة كمان لفتح نافذة التثبيت.");
   }
  }
  window.__onBip=function(e){
   dp=e;
   if(wantInstall){runPrompt(e);return}
-  if(m.classList.contains("on")){
-   say(LANG==="en"?"Install is ready — tap Add to Home Screen to install.":"التثبيت جاهز الآن — اضغط «أضف إلى الشاشة الرئيسية» للتثبيت.");
-  }
+  if(m.classList.contains("on")){m.classList.remove("on")}
  };
  b.addEventListener("click",function(){
   var p=dp||window.__bip;
   if(p){runPrompt(p);return}
-  if(!window.isSecureContext||ios||webview){say(manual());return}
+  if(!window.isSecureContext||inFrame||ios||webview){say(manual());return}
   wantInstall=true;
   clearWait();
-  say(LANG==="en"?"Preparing install prompt…":"جارٍ تجهيز نافذة التثبيت…");
+  say(LANG==="en"?"Opening install dialog…":"جارٍ فتح نافذة التثبيت…");
   waitTimer=setTimeout(function(){
    waitTimer=null;
    if(dp||window.__bip){runPrompt(dp||window.__bip);return}
    wantInstall=false;
    say(manual());
-  },1800);
+  },3500);
  });
  addEventListener("appinstalled",function(){dp=null;window.__bip=null;wantInstall=false;clearWait();b.hidden=true;m.classList.remove("on")});
  if("serviceWorker" in navigator&&window.isSecureContext){
