@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hosam77hasan.github.io/emperor77/sitemap.xml
